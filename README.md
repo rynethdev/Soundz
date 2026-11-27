@@ -1,59 +1,135 @@
+<div align="center">
+
+<img src="docs/logo.png" alt="Soundz logo" width="128" height="128">
+
 # Soundz
 
-Una pequeña utilidad para la barra de menús de macOS: ambiente y música, con volúmenes independientes.
+**Ambience and music for your macOS menu bar, with independent volumes.**
 
-Swift, SwiftUI, AppKit y AVFoundation. Sin Electron, WebView, servidor local ni paquetes externos de Swift. yt-dlp se ejecuta al buscar o seleccionar música y termina al completar la operación. El reproductor nativo mantiene el stream.
+![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
+![Swift 5.9](https://img.shields.io/badge/Swift-5.9-F05138?logo=swift&logoColor=white)
+![SwiftUI](https://img.shields.io/badge/UI-SwiftUI%20%2B%20AppKit-0A84FF)
+![No dependencies](https://img.shields.io/badge/Swift%20packages-none-7FB24A)
+![Version](https://img.shields.io/badge/version-0.2.1-B5D68C)
 
-## Usar
+[Features](#features) · [Usage](#usage) · [Build](#build) · [Verify](#verify) · [Design](#design--resource-usage) · [Project layout](#project-layout)
 
-La app compilada está en `dist/Soundz.app`. Ábrela y usa el icono de onda en la barra superior. No aparece en el Dock. Cerrar el panel mantiene el audio; «Pausar todo» lo detiene. Clic derecho en el icono permite pausar o salir.
+</div>
 
-- Seis ambientes locales con los archivos originales de Sonidos de fondo de macOS: lluvia, océano, chimenea, ruido marrón, rosa y blanco. No se sintetizan ni se convierten.
-- Pulsa un ambiente para reproducirlo o pausarlo. El botón superior reanuda el último ambiente elegido.
-- Escribe una búsqueda o pega un enlace y pulsa Intro. Selecciona un resultado para reproducirlo.
-- Las flechas recorren los resultados de la búsqueda o la lista de recientes elegida. Al finalizar una pista sigue la siguiente de esa lista.
-- «Reproducir todo» reproduce la lista de resultados en orden. Los enlaces a playlists cargan hasta 50 pistas.
-- «Radio» continúa con recomendaciones del mix de YouTube de la canción actual. El icono de radio junto a cada resultado permite comenzar desde esa canción. «Cola» muestra las siguientes canciones y permite elegir cualquiera.
-- La radio repone la cola cuando quedan dos pistas, usando la canción que estás escuchando. Evita repetir las últimas 300 entradas y conserva solo un historial pequeño en memoria. Al desactivarla termina la lista ya preparada; al pausar cancela las peticiones pendientes. Puede reintentarse si YouTube o la conexión fallan.
-- La línea de tiempo usa la duración obtenida de cada canción. Solo utiliza la estimación del reproductor si falta ese dato; los directos se muestran como «EN VIVO».
-- Para YouTube se prefiere audio HLS: AVFoundation interpreta correctamente su duración y sus saltos, evitando las estimaciones incorrectas que puede producir con M4A DASH.
-- Las barras con hoja y nota musical controlan ambiente y música por separado.
-- Recuerda volúmenes, ambiente y ocho pistas recientes. Siempre inicia en pausa.
+---
 
-## Compilar
+Soundz is a small native menu bar app. It plays background ambience (rain, ocean, fire, noise) and streams music at the same time, and each one has its own volume slider.
 
-Requiere macOS 14 o posterior y las herramientas de línea de comandos de Xcode. No necesita un proyecto de Xcode.
+It's built with **Swift, SwiftUI, AppKit and AVFoundation**. There's no Electron, no WebView, no local server and no third-party Swift packages. [yt-dlp](https://github.com/yt-dlp/yt-dlp) runs only while you search or pick a track and exits when it's done, so the stream is handled by the native player.
+
+## Features
+
+### 🌿 Ambience
+- **Six local soundscapes** use the original macOS *Background Sounds* files: **Rain, Ocean, Fire, Brown, Pink and White noise**. They aren't synthesized or re-encoded.
+- Tap a soundscape to play or pause it. The top button resumes the last one you picked.
+
+### 🎵 Music
+- **Search or paste a link** and press <kbd>Return</kbd>. Pick a result to play it.
+- **Arrow keys** step through the search results or the selected recents list. When a track ends, the next one in that list starts.
+- **Play all** plays the results in order. Playlist links load up to 50 tracks.
+- **Queue** shows the upcoming tracks, and you can jump to any of them.
+
+### 📻 Radio
+- **Radio** keeps playing YouTube Mix recommendations based on the current song. The radio icon next to each result starts radio from that song.
+- The queue refills automatically when two tracks remain, seeded by what's playing now.
+- Radio skips anything from the last 300 entries and keeps only a small history in memory.
+- Turning radio off lets the prepared list finish. Pausing cancels any pending requests.
+- If YouTube or your connection fails, you can retry.
+
+### 🎚️ Playback details
+- **Accurate timeline:** Soundz uses the duration reported for each song and falls back to the player's estimate only when that's missing. Live streams show as **LIVE**.
+- **HLS preferred for YouTube:** AVFoundation handles HLS duration and seeking correctly, which avoids the wrong estimates it can produce with DASH M4A.
+- **Two volume sliders,** a leaf for ambience and a music note for music, control each layer separately.
+- **Remembers** your volumes, your ambience and your last 8 tracks. It always launches paused.
+
+## Usage
+
+1. Open `Soundz.app` and click the **waveform icon** in the menu bar. It doesn't appear in the Dock.
+2. Closing the panel keeps the audio playing. **Pause all** stops everything.
+3. **Right-click** the menu bar icon to pause or quit.
+
+## Build
+
+**Requirements:** macOS 14 or later and the Xcode Command Line Tools. You don't need an Xcode project.
 
 ```sh
-xcode-select --install                 # si todavía no tienes las herramientas
-brew install yt-dlp deno              # solo para la música
-python3 scripts/update-extractor.py   # opcional: incluir la versión oficial compacta
-python3 scripts/import-apple-sounds.py # importar los originales del catálogo de este Mac
-bash scripts/build.sh
-bash scripts/install.sh              # actualizar tu carpeta Aplicaciones
+xcode-select --install                  # if you don't have the tools yet
+brew install yt-dlp deno                # only needed for music
+python3 scripts/update-extractor.py     # optional: bundle the official compact yt-dlp
+python3 scripts/import-apple-sounds.py  # import the original sounds from this Mac's catalog
+bash scripts/build.sh                   # builds dist/Soundz.app
+bash scripts/install.sh                 # installs to ~/Applications
 ```
 
-También detecta una instalación existente de Node o Bun para yt-dlp. Busca los ejecutables en Homebrew, `/usr/local/bin`, el PATH y `Contents/Helpers` de la app. No instala ni actualiza herramientas automáticamente. `update-extractor.py` descarga el ejecutable compacto oficial, verifica el SHA-256 publicado y lo guarda en `.tools`. La siguiente compilación lo incluye junto a sus licencias. Esa variante requiere Python 3.11 o posterior, que ya está instalado en este Mac.
+<details>
+<summary><b>Build notes</b></summary>
 
-La compilación usa la arquitectura de tu Mac y una firma local ad hoc. Puedes copiar `dist/Soundz.app` a Aplicaciones. Python y el motor JavaScript son dependencias externas; yt-dlp solo se incluye si preparaste la copia compacta con el script anterior. Los audios de Apple se importan para esta compilación local y se guardan en `.local-audio`, fuera del control de versiones. `provenance.json` registra origen y SHA-256 de cada clip.
+- **JavaScript runtime:** yt-dlp needs one. Soundz finds Deno, or an existing Node or Bun install.
+- **Where it looks for tools:** Homebrew, `/usr/local/bin`, your `PATH` and the app's `Contents/Helpers`. Nothing is installed or updated automatically.
+- **Bundled yt-dlp:** `update-extractor.py` downloads the official compact binary, checks it against the published SHA-256 and stores it in `.tools/`. The next build bundles it with its licenses. That variant needs Python 3.11 or later.
+- **Signing:** the build targets your Mac's architecture and uses a local ad-hoc signature. You can copy `dist/Soundz.app` to Applications yourself.
+- **External dependencies:** Python and the JavaScript runtime are always external. yt-dlp is bundled only if you ran the extractor script above.
+- **Ambient audio:** the Apple sounds are imported for your local build only. They're stored in `.local-audio/` and kept out of version control. `provenance.json` records each clip's source and SHA-256.
 
-## Verificar
+</details>
+
+## Verify
 
 ```sh
 bash scripts/test.sh
 .build/release/Soundz --diagnostics
-.build/release/Soundz --probe 'https://www.youtube.com/watch?v=ID'
+.build/release/Soundz --probe       'https://www.youtube.com/watch?v=ID'
 .build/release/Soundz --probe-radio 'https://www.youtube.com/watch?v=ID'
 ```
 
-`--probe` comprueba búsqueda, extracción y reproducción real del stream con AVFoundation a volumen cero. `--probe-radio` verifica dos tandas de recomendaciones, deduplicación y reproducción de una pista de la radio. Ambos necesitan internet. Los tests comprueban los seis audios, metadatos, entradas, procesos, orden y tamaño de la cola, avance automático de canciones con el panel cerrado y cancelación de la radio al pausar.
+| Command | What it checks |
+|---|---|
+| `scripts/test.sh` | The six audio files, metadata, inputs, processes, queue order and size, auto-advance with the panel closed, and radio cancellation on pause. |
+| `--diagnostics` | Shows where yt-dlp, Python and the JavaScript runtime were found, and whether each ambient clip is imported. |
+| `--probe` | Search, extraction and real stream playback through AVFoundation at zero volume. Needs internet. |
+| `--probe-radio` | Two batches of recommendations, de-duplication and playback of a radio track. Needs internet. |
 
-## Diseño y consumo
+## Design & resource usage
 
-Se reproduce un solo archivo M4A original a la vez con AVAudioPlayer y repetición nativa. La preparación ocurre fuera del hilo principal. Al pausar se detiene la reproducción. Los archivos originales se conservan comprimidos, sin cargar una biblioteca completa de PCM en memoria. El progreso de música solo se actualiza cuando el panel está abierto. Las búsquedas anteriores se cancelan y los procesos tienen un límite de 50 segundos. yt-dlp verifica el formato con un pequeño fragmento temporal antes de entregarlo al reproductor; elimina ese fragmento al terminar la comprobación. No se descargan canciones completas a disco.
+- **One clip at a time:** a single original M4A plays through `AVAudioPlayer` with native looping. Preparation happens off the main thread, and pausing stops playback.
+- **Small memory footprint:** clips stay compressed. Soundz doesn't load a full PCM library into memory.
+- **Idle when hidden:** music progress updates only while the panel is open.
+- **Bounded processes:** older searches are cancelled, and every process has a 50-second timeout.
+- **No downloads:** yt-dlp checks the format with a small temporary fragment and deletes it afterwards. Full songs are never written to disk.
 
-La reproducción de música depende de los sitios admitidos por [yt-dlp](https://github.com/yt-dlp/yt-dlp). Se prefieren streams de solo audio compatibles con AVFoundation, como M4A, MP3 o HLS. Si el sitio solo ofrece MP4 con audio y video, se usa el de menor calidad sin mostrar video; este respaldo consume más tráfico que un stream de solo audio. Los enlaces que solo ofrecen Opus/WebM no son compatibles con esta versión. No se importan cookies del navegador ni se inicia sesión. Algunas fuentes pueden exigir autenticación, bloquear peticiones o requerir una versión más reciente de yt-dlp. La radio utiliza recomendaciones de YouTube y depende de que el sitio siga ofreciendo nuevas pistas.
+### Music sources
 
-## Archivos
+Music works with the sites supported by [yt-dlp](https://github.com/yt-dlp/yt-dlp).
 
-`AmbientEngine.swift` contiene la localización y reproducción de los ambientes originales. `YTDLP.swift` se ocupa de la extracción y los procesos cancelables. `MusicPlayer.swift` mantiene AVPlayer y la cola. `Views.swift` dibuja el panel; `AppDelegate.swift` lo ancla a la barra de menús.
+- **Preferred streams:** audio-only formats that AVFoundation can play, such as M4A, MP3 or HLS.
+- **Video fallback:** if a site only offers MP4 with audio and video, Soundz uses the lowest quality and doesn't show the video. This uses more data than an audio-only stream.
+- **Not supported:** links that only offer **Opus/WebM**.
+- **No sign-in:** Soundz doesn't import browser cookies or log in. Some sources may require authentication, block requests or need a newer yt-dlp.
+- **Radio depends on YouTube:** it keeps working only as long as YouTube offers new recommendations.
+
+## Project layout
+
+```
+Sources/Soundz/
+├── main.swift            # Entry point + CLI diagnostics/probes
+├── AppDelegate.swift     # Anchors the panel to the menu bar
+├── AppModel.swift        # App state, search
+├── Views.swift           # SwiftUI panel
+├── AmbientEngine.swift   # Locates and plays the original ambience clips
+├── MusicPlayer.swift     # AVPlayer, queue and radio
+├── PlaybackQueue.swift   # Queue logic
+├── YTDLP.swift           # Extraction and cancellable processes
+└── Models.swift
+Support/                  # Info.plist and the icon generator
+Tests/                    # SoundzChecks
+scripts/                  # build, install, test, import & extractor helpers
+```
+
+<div align="center">
+<sub>Made for focus, with nothing in the Dock and nothing running in the background.</sub>
+</div>
