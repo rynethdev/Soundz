@@ -9,8 +9,8 @@
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
 ![Swift 5.9](https://img.shields.io/badge/Swift-5.9-F05138?logo=swift&logoColor=white)
 ![SwiftUI](https://img.shields.io/badge/UI-SwiftUI%20%2B%20AppKit-0A84FF)
-![No dependencies](https://img.shields.io/badge/Swift%20packages-none-7FB24A)
-![Version](https://img.shields.io/badge/version-0.2.1-B5D68C)
+![No dependencies](https://img.shields.io/badge/dependencies-none-7FB24A?style=flat)
+![Version](https://img.shields.io/badge/version-v0.2.1-B5D68C?style=flat)
 
 [Features](#features) · [Usage](#usage) · [Build](#build) · [Verify](#verify) · [Design](#design--resource-usage) · [Project layout](#project-layout)
 
