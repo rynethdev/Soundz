@@ -12,7 +12,7 @@
 ![No dependencies](https://img.shields.io/badge/dependencies-none-7FB24A?style=flat)
 ![Version](https://img.shields.io/badge/version-v0.2.1-B5D68C?style=flat)
 
-[Features](#features) · [Usage](#usage) · [Build](#build) · [Verify](#verify) · [Design](#design--resource-usage) · [Project layout](#project-layout)
+[Download](#download) · [Features](#features) · [Usage](#usage) · [Build](#build) · [Verify](#verify) · [Design](#design--resource-usage) · [Project layout](#project-layout)
 
 </div>
 
@@ -21,6 +21,26 @@
 Soundz is a small native menu bar app. It plays background ambience (rain, ocean, fire, noise) and streams music at the same time, and each one has its own volume slider.
 
 It's built with **Swift, SwiftUI, AppKit and AVFoundation**. There's no Electron, no WebView, no local server and no third-party Swift packages. [yt-dlp](https://github.com/yt-dlp/yt-dlp) runs only while you search or pick a track and exits when it's done, so the stream is handled by the native player.
+
+## Download
+
+**[⬇️ Download Soundz v0.2.1 for macOS (Apple Silicon)](https://github.com/rynethdev/Soundz/releases/latest)**
+
+1. Download `Soundz-v0.2.1-macOS-arm64.zip` from the latest release and unzip it.
+2. Move `Soundz.app` to your Applications folder.
+3. The app is ad-hoc signed, not notarized. The first time, **right-click → Open**, or run:
+   ```sh
+   xattr -dr com.apple.quarantine /Applications/Soundz.app
+   ```
+
+<details>
+<summary><b>Requirements for the downloaded app</b></summary>
+
+- **Mac:** macOS 14 or later on Apple Silicon. On Intel Macs, [build from source](#build).
+- **Ambience:** Soundz uses the Background Sounds already installed on your Mac. If the six sounds don't show up, open **System Settings → Accessibility → Audio**, turn on **Background Sounds** once and let macOS download them.
+- **Music:** yt-dlp is bundled, but it needs Python 3.11+ and a JavaScript runtime (`brew install deno`, or an existing Node or Bun).
+
+</details>
 
 ## Features
 
