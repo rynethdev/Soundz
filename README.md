@@ -6,11 +6,11 @@
 
 **Ambience and music for your macOS menu bar, with independent volumes.**
 
-![macOS 14+](https://img.shields.io/badge/macOS-14%2B-000000?logo=apple&logoColor=white)
-![Swift 5.9](https://img.shields.io/badge/Swift-5.9-F05138?logo=swift&logoColor=white)
-![SwiftUI](https://img.shields.io/badge/UI-SwiftUI%20%2B%20AppKit-0A84FF)
-![No dependencies](https://img.shields.io/badge/dependencies-none-7FB24A?style=flat)
-![Version](https://img.shields.io/badge/version-v0.2.1-B5D68C?style=flat)
+![macOS 14+](docs/badges/macos.svg)
+![Swift 5.9](docs/badges/swift.svg)
+![SwiftUI + AppKit](docs/badges/ui.svg)
+![No dependencies](docs/badges/deps.svg)
+[![Version](docs/badges/version.svg)](https://github.com/rynethdev/Soundz/releases/latest)
 
 [Download](#download) · [Features](#features) · [Usage](#usage) · [Build](#build) · [Verify](#verify) · [Design](#design--resource-usage) · [Project layout](#project-layout)
 
